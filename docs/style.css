@@ -1,0 +1,33 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.6; color: #1a1a1a; background: #fff; }
+main { max-width: 640px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 1.8rem; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 1.15rem; margin: 32px 0 8px; }
+p { margin: 0 0 12px; }
+.badge { display: inline-block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #fff; background: #b3261e; padding: 2px 8px; border-radius: 4px; margin: 0 0 12px; }
+.warning { background: #fff4e5; border: 1px solid #e8c88a; border-radius: 8px; padding: 16px; }
+.warning h2 { margin-top: 0; }
+.simulated { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #b3261e; border: 1px solid #b3261e; border-radius: 4px; padding: 1px 6px; vertical-align: middle; }
+form { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+label { width: 100%; font-weight: 600; }
+input { flex: 1; min-width: 200px; font: inherit; padding: 8px 10px; border: 1px solid #999; border-radius: 6px; }
+button { font: inherit; cursor: pointer; padding: 8px 16px; border: 1px solid #1a1a1a; border-radius: 6px; background: #1a1a1a; color: #fff; }
+button.sample { background: none; color: #1a5fb4; border: none; padding: 0; text-decoration: underline; }
+.samples { font-size: 0.95rem; }
+#result { border: 1px solid #999; border-radius: 8px; padding: 16px; margin-top: 24px; }
+#result h2 { margin-top: 0; }
+pre { background: #f4f4f4; border-radius: 6px; padding: 12px; overflow-x: auto; }
+code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.9rem; }
+a { color: #1a5fb4; }
+footer { margin-top: 48px; color: #666; font-size: 0.9rem; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e8e8e8; background: #161616; }
+  .warning { background: #2a2113; border-color: #6b5426; }
+  input { background: #222; color: #e8e8e8; border-color: #666; }
+  button { background: #e8e8e8; color: #161616; border-color: #e8e8e8; }
+  button.sample { background: none; color: #8ab4f8; }
+  pre { background: #222; }
+  a { color: #8ab4f8; }
+  footer { color: #999; }
+}

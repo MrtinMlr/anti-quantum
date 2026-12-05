@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-quantum checker (demo) - anti-quantum</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<p class="badge">Demo</p>
+<h1>Post-quantum checker</h1>
+<p>Type a domain and see what a post-quantum check looks like.</p>
+</header>
+
+<section class="warning">
+<h2>Read this first</h2>
+<p>This page does not check anything. A static page cannot read another site's TLS key exchange. That information lives in the TLS handshake, and JavaScript in a browser cannot see it.</p>
+<p>A real check needs a server. The server opens a TLS connection to the domain, offers X25519MLKEM768, and reads which group the server picks. This page simulates that check so you can see what the result looks like. Every result on this page is labeled simulated.</p>
+</section>
+
+<section>
+<form id="check-form">
+<label for="domain">Domain</label>
+<input id="domain" name="domain" type="text" placeholder="example.com" autocomplete="off" spellcheck="false">
+<button type="submit">Check</button>
+</form>
+<p class="samples">Try one: <button type="button" class="sample" data-domain="cloudflare.com">cloudflare.com</button> <button type="button" class="sample" data-domain="example.com">example.com</button></p>
+</section>
+
+<section id="result" hidden>
+<h2>Result <span class="simulated">Simulated</span></h2>
+<p id="result-domain"></p>
+<p id="result-group"></p>
+<p id="result-note"></p>
+</section>
+
+<section>
+<h2>How to check for real</h2>
+<p>From a terminal, with OpenSSL 3.5 or later:</p>
+<pre><code>openssl s_client -connect example.com:443 -servername example.com \
+  -groups X25519MLKEM768 -brief &lt;/dev/null</code></pre>
+<p>If the handshake succeeds, the server supports the hybrid group. Look for this line in the output:</p>
+<pre><code>Negotiated TLS1.3 group: X25519MLKEM768</code></pre>
+<p>In a browser, open DevTools, go to the Security panel in Chrome or the Security tab of a request in Firefox, and look at the key exchange. You want to see X25519MLKEM768 there.</p>
+<p>The full guides are in the <a href="https://github.com/MrtinMlr/anti-quantum">anti-quantum repo</a>. Start with guides/what-to-protect-first.md.</p>
+</section>
+
+<footer>
+<p>anti-quantum. A guide and a demo, not a product.</p>
+</footer>
+</main>
+<script src="checker.js"></script>
+</body>
+</html>
